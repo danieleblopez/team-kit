@@ -20,6 +20,19 @@ git clone https://github.com/danieleblopez/team-kit.git ~/team-kit
 - sets `CLAUDE_CODE_AUTO_COMPACT_WINDOW=200000` in your `~/.claude/settings.json`, so a
   session compacts at about 200k tokens instead of growing toward 1M.
 
+## Read before you adopt it
+
+- **`AGENTS.md` is one person's setup**: its repos, branches, trackers and review flow.
+  Adapt its rules to your team before you use it as your own instructions.
+- **`shell/` and `git/` are personal dotfiles and `install.sh` does not touch them.** Two
+  settings in them are unsafe to copy blindly:
+  - `shell/claude-launcher.zsh` starts Claude Code with `--dangerously-skip-permissions`
+    by default (`--safe` turns it off). It relies on the `permissions.deny` rules in
+    `.claude/settings.json` as the only guard.
+  - `git/.gitconfig` sets `safe.directory = *`, a WSL workaround that turns off git's
+    ownership check for every repo.
+- Read what `install.sh` does before running it: it is 40 lines.
+
 ## What drives the cost
 
 Every message re-sends the whole conversation. A session at 400k tokens pays 400k on each
