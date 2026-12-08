@@ -1,0 +1,4 @@
+.worktrees/
+tmp/
+.cache/
+__pycache__/

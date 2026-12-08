@@ -1,0 +1,86 @@
+{
+  "permissions": {
+    "additionalDirectories": ["~/projects"],
+    "deny": [
+      "Bash(*deploy.sh*)",
+      "Bash(*pm run deploy*)",
+      "Bash(pnpm deploy*)",
+      "Bash(yarn deploy*)",
+      "Bash(bun run deploy*)",
+
+      "Bash(php artisan migrate)",
+      "Bash(php artisan migrate --*)",
+      "Bash(php artisan migrate:fresh*)",
+      "Bash(php artisan migrate:refresh*)",
+      "Bash(php artisan migrate:reset*)",
+      "Bash(php artisan migrate:rollback*)",
+      "Bash(php artisan db:seed*)",
+      "Bash(php artisan db:wipe*)",
+      "Bash(*prisma migrate dev*)",
+      "Bash(*prisma migrate deploy*)",
+      "Bash(*prisma migrate reset*)",
+      "Bash(*prisma db push*)",
+      "Bash(*prisma db seed*)",
+      "Bash(*prisma db execute*)",
+      "Bash(*drizzle-kit push*)",
+      "Bash(*drizzle-kit migrate*)",
+      "Bash(*drizzle-kit drop*)",
+      "Bash(*pm run migrate*)",
+      "Bash(*pm run db*)",
+      "Bash(*pm run seed*)",
+      "Bash(*DROP DATABASE*)",
+      "Bash(*drop database*)",
+
+      "Bash(composer update*)",
+      "Bash(npm up*)",
+      "Bash(pnpm up*)",
+      "Bash(yarn up*)",
+      "Bash(*ncu*-u*)",
+      "Bash(*npm-check-updates*-u*)",
+
+      "Bash(git push*--force)",
+      "Bash(git push*--force *)",
+      "Bash(git push*-f)",
+      "Bash(git push*-f *)",
+
+      "Bash(docker volume rm*)",
+      "Bash(docker volume prune*)",
+      "Bash(docker system prune*--volumes*)",
+      "Bash(docker compose*down*-v*)",
+
+      "Bash(npm publish*)",
+      "Bash(pnpm publish*)",
+      "Bash(yarn publish*)",
+
+      "Read(**/.env)",
+      "Read(~/.vault/**)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PROJECT_DIR}/hooks/prune-tmp.sh\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PROJECT_DIR}/vscode/on-edit.sh\"",
+            "timeout": 120,
+            "statusMessage": "syncing VS Code"
+          }
+        ]
+      }
+    ]
+  }
+}

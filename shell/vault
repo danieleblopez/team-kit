@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""vault — the user's secrets, one dotenv file per section under ~/.vault.
+
+    vault set KEY [section]     prompt for the value (hidden) and store it
+    vault list [section]        key names only, never values
+    vault rm KEY [section]      remove a key
+
+The section defaults to `shared`. The others are the slot folders in
+slots.txt: claude-launcher.zsh loads shared.env plus the active slot's
+file into each Claude Code session, and Nimbus loads the ones it needs.
+
+Values go in through a hidden prompt and never come out of this script: there
+is no `get`. Claude uses a secret by name ($DEEPGRAM_API_KEY inside a command).
+
+Layout: ~/.vault is 700, every file 600. A file is plain dotenv
+(KEY=value, one per line), so a shell can `set -a; source` it.
+"""
+import getpass
+import os
+import re
+import sys
+from pathlib import Path
+
+VAULT = Path(os.environ.get("VAULT_DIR") or Path.home() / ".vault")
+KEY = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+SECTION = re.compile(r"^[A-Za-z0-9_.-]+$")
+
+
+def die(message: str) -> None:
+    print(f"vault: {message}", file=sys.stderr)
+    sys.exit(1)
+
+
+def section_file(section: str) -> Path:
+    if not SECTION.match(section):
+        die(f"bad section name: {section!r}")
+    return VAULT / f"{section}.env"
+
+
+def read_lines(path: Path) -> list[str]:
+    return path.read_text().splitlines() if path.exists() else []
+
+
+def key_of(line: str) -> str | None:
+    line = line.strip()
+    if not line or line.startswith("#"):
+        return None
+    line = line.removeprefix("export ").lstrip()
+    return line.split("=", 1)[0].strip() if "=" in line else None
+
+
+def write_lines(path: Path, lines: list[str]) -> None:
+    VAULT.mkdir(mode=0o700, exist_ok=True)
+    os.chmod(VAULT, 0o700)
+    tmp = path.with_suffix(".tmp")
+    # Created 600 from the start: the value never sits in a readable file.
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w") as f:
+        f.write("\n".join(lines) + ("\n" if lines else ""))
+    os.replace(tmp, path)
+    os.chmod(path, 0o600)
+
+
+def quote(value: str) -> str:
+    # Single quotes keep $, spaces and # literal when the file is sourced.
+    return "'" + value.replace("'", "'\\''") + "'"
+
+
+def cmd_set(key: str, section: str) -> None:
+    if not KEY.match(key):
+        die(f"bad key name: {key!r}")
+    value = getpass.getpass(f"{key} ({section}): ")
+    if not value:
+        die("empty value, nothing stored")
+    path = section_file(section)
+    lines = [line for line in read_lines(path) if key_of(line) != key]
+    lines.append(f"{key}={quote(value)}")
+    write_lines(path, lines)
+    print(f"stored {key} in {section}")
+
+
+def cmd_list(section: str | None) -> None:
+    files = [section_file(section)] if section else sorted(VAULT.glob("*.env"))
+    for path in files:
+        keys = [k for k in map(key_of, read_lines(path)) if k]
+        print(f"{path.stem}: {', '.join(keys) if keys else '(empty)'}")
+
+
+def cmd_rm(key: str, section: str) -> None:
+    path = section_file(section)
+    lines = read_lines(path)
+    kept = [line for line in lines if key_of(line) != key]
+    if len(kept) == len(lines):
+        die(f"{key} is not in {section}")
+    write_lines(path, kept)
+    print(f"removed {key} from {section}")
+
+
+def main(argv: list[str]) -> None:
+    match argv:
+        case ["set", key]:
+            cmd_set(key, "shared")
+        case ["set", key, section]:
+            cmd_set(key, section)
+        case ["list"]:
+            cmd_list(None)
+        case ["list", section]:
+            cmd_list(section)
+        case ["rm", key]:
+            cmd_rm(key, "shared")
+        case ["rm", key, section]:
+            cmd_rm(key, section)
+        case _:
+            print(__doc__.split("\n\n")[1], file=sys.stderr)
+            sys.exit(2)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

@@ -1,0 +1,14 @@
+# VS Code extensions this setup installs. One per line: <side> <extension id>
+#
+#   ui   runs in the VS Code window itself (Windows when the code lives in WSL): themes, icons
+#   wsl  runs next to the code, inside WSL
+#
+# Extensions not listed here are left alone.
+
+ui   pkief.material-icon-theme
+
+wsl  usernamehw.errorlens
+wsl  dbaeumer.vscode-eslint
+wsl  mhutchie.git-graph
+wsl  bradlc.vscode-tailwindcss
+wsl  ms-azuretools.vscode-docker

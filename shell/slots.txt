@@ -1,0 +1,17 @@
+# Claude Code slots — one account per workspace, under ~/.claude/workspaces/
+#
+#   <index>   <folder>   <label>
+#
+# index    what `claude --slot N` accepts
+# folder   the real name under ~/.claude/workspaces/, and therefore the
+#          CLAUDE_CONFIG_DIR that session starts with
+# label    what the launcher menu shows
+#
+# This file is the single source of the folder names: the launcher derives
+# them from here. Never hardcode a folder name anywhere else.
+#
+# To add an account, add a line and open a new shell.
+#
+# Changing a folder name here does NOT move anything on disk.
+
+1   danieleblopez   Personal

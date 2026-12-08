@@ -1,0 +1,23 @@
+[core]
+	pager = delta
+# Kept for the WSL machine, where UIDs do not line up across the Windows and
+# Linux sides and git refuses to work in the repo otherwise. Unnecessary on
+# macOS; narrow it to the affected paths once they are known.
+[safe]
+	directory = *
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+	line-numbers = true
+	hyperlinks = true
+[merge]
+	conflictstyle = zdiff3
+[diff]
+	colorMoved = default
+[credential "https://github.com"]
+	helper = 
+	helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !gh auth git-credential

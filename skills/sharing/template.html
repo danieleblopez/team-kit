@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Título del documento</title>
+<style>
+  :root {
+    --ink: #1c2330;
+    --muted: #5b6575;
+    --rule: #d9dee6;
+    --accent: #2f5bd3;
+    --code-bg: #f3f5f8;
+  }
+  @page { size: A4; margin: 20mm 18mm 20mm 18mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0; color: var(--ink); background: #fff;
+    font: 10.5pt/1.55 "Noto Sans", "DejaVu Sans", "Segoe UI", sans-serif;
+  }
+
+  /* Cover: minimal, centred */
+  .cover { height: 245mm; display: flex; flex-direction: column; justify-content: center;
+           align-items: center; text-align: center; break-after: page; }
+  .cover .kicker { font-size: 9pt; letter-spacing: 0.22em; text-transform: uppercase;
+                   color: var(--muted); margin: 0 0 12mm; }
+  .cover h1 { font-size: 30pt; line-height: 1.15; font-weight: 700; margin: 0;
+              max-width: 150mm; }
+  .cover .rule { width: 36mm; height: 2px; background: var(--accent); margin: 8mm auto; }
+  .cover .subtitle { font-size: 13pt; color: var(--muted); max-width: 130mm; margin: 0 0 16mm; }
+  .cover .meta { font-size: 9.5pt; color: var(--muted); margin: 0; }
+  /* Text */
+  h2 { font-size: 15pt; margin: 10mm 0 3mm; padding-bottom: 1.5mm;
+       border-bottom: 1px solid var(--rule); break-after: avoid; }
+  h3 { font-size: 12pt; margin: 6mm 0 2mm; break-after: avoid; }
+  p, ul, ol { margin: 0 0 3mm; }
+  li { margin-bottom: 1mm; }
+  a { color: var(--accent); text-decoration: none; }
+  code { font: 9pt "Noto Sans Mono", "DejaVu Sans Mono", monospace;
+         background: var(--code-bg); padding: 0 1mm; border-radius: 2px; }
+  pre { background: var(--code-bg); padding: 3mm 4mm; border-radius: 3px;
+        font-size: 8.5pt; line-height: 1.45; white-space: pre-wrap; break-inside: avoid; }
+  pre code { background: none; padding: 0; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; margin: 0 0 4mm; font-size: 9.5pt;
+          break-inside: avoid; }
+  th, td { text-align: left; vertical-align: top; padding: 1.8mm 2.5mm;
+           border-bottom: 1px solid var(--rule); }
+  th { font-weight: 600; color: var(--muted); border-bottom-width: 2px; }
+
+  /* Diagrams */
+  figure { margin: 4mm 0 6mm; break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; max-height: 190mm; }
+  figcaption { font-size: 9pt; color: var(--muted); margin-top: 2mm; }
+
+  /* A decision or warning the reader must not miss */
+  .note { border-left: 3px solid var(--accent); background: var(--code-bg);
+          padding: 2.5mm 4mm; margin: 0 0 4mm; break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <p class="kicker">Tipo · Empresa</p>
+  <h1>Título del documento</h1>
+  <div class="rule"></div>
+  <p class="subtitle">Qué decide o explica, en una línea</p>
+  <p class="meta">Para quién · AAAA-MM-DD · Versión 1</p>
+</section>
+
+<h2>Resumen</h2>
+<p>Lo que el lector tiene que saber aunque no lea nada más.</p>
+
+<h2>Arquitectura</h2>
+<figure>
+  <img src="diagrams/architecture.svg" alt="Diagrama de arquitectura">
+  <figcaption>Figura 1. Qué muestra el diagrama.</figcaption>
+</figure>
+
+</body>
+</html>

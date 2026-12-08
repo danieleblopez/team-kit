@@ -1,0 +1,49 @@
+# team-kit
+
+Skills, agents and working rules for Claude Code, taken from a setup used every day on
+several production codebases. The goal is good work at a sane cost: most of what a session
+spends goes into re-reading its own context, so the rules here keep that context small.
+
+## Install (5 minutes)
+
+```sh
+git clone https://github.com/danieleblopez/team-kit.git ~/team-kit
+~/team-kit/install.sh
+```
+
+`install.sh` never overwrites anything you already have. It:
+
+- links each skill in `skills/` and each agent in `agents/` into `~/.claude/`
+  (or `$CLAUDE_CONFIG_DIR`), so `git pull` updates them;
+- links `claude/CLAUDE.md` as your user-level `~/.claude/CLAUDE.md` when you have none,
+  or tells you to merge it into yours;
+- sets `CLAUDE_CODE_AUTO_COMPACT_WINDOW=200000` in your `~/.claude/settings.json`, so a
+  session compacts at about 200k tokens instead of growing toward 1M.
+
+## What drives the cost
+
+Every message re-sends the whole conversation. A session at 400k tokens pays 400k on each
+call, about three times what the same work costs at 125k. So:
+
+1. **One task per session.** `/clear` when a task closes and the next one starts.
+2. **`/compact` when a block of work closes** inside a long task.
+3. **`/handoff`** writes a file the next session starts from, so a fresh session costs
+   little and loses nothing.
+4. **Delegate wide reads to subagents** and keep their conclusions, not the file dumps.
+5. **Implementers on Sonnet** when the brief settles every decision; Opus for risky blocks.
+6. **Measure it**: `python3 scripts/usage_by_model.py 2026-12-07T04:00:00 ~/.claude --price --roles`
+   prices your sessions since a UTC time, per model, role and agent.
+
+## What is in here
+
+| Path | What |
+|---|---|
+| `claude/CLAUDE.md` | User-level rules: context and cost |
+| `skills/` | `planner`, `handoff`, `pull-request`, `review-pr`, `adr`, `sharing`, `writing-for-agents`, `session-replay` |
+| `agents/` | `implementer`, `reviewer`, `tester`: the build, review and test round |
+| `AGENTS.md` | A full home-repo instruction file: the round, git, destructive actions. A template to adapt |
+| `.claude/settings.json` | `permissions.deny` rules that still block deploys, migrations, force pushes and `.env` reads when prompts are bypassed |
+| `scripts/usage_by_model.py` | Spend per model, role and agent from the local transcripts |
+| `shell/`, `git/`, `vscode/` | The author's zsh, git and VS Code setup. Optional; each has its README |
+
+This repo is generated from a private one; pull requests are read, but changes land there first.

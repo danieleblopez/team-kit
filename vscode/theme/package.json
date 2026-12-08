@@ -1,0 +1,27 @@
+{
+	"name": "midnight-contrast",
+	"displayName": "Midnight Contrast",
+	"description": "High-contrast dark theme on a near-black neutral background.",
+	"version": "1.1.0",
+	"publisher": "local",
+	"engines": {
+		"vscode": "^1.70.0"
+	},
+	"categories": [
+		"Themes"
+	],
+	"contributes": {
+		"themes": [
+			{
+				"label": "Midnight Contrast",
+				"uiTheme": "vs-dark",
+				"path": "./themes/midnight-contrast-color-theme.json"
+			}
+		]
+	},
+	"__metadata": {
+		"installedTimestamp": 1794748880652,
+		"targetPlatform": "undefined",
+		"size": 11596
+	}
+}
