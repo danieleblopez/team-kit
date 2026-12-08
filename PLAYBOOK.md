@@ -9,6 +9,13 @@ session's context is its cost. A session at 400k tokens pays three times what th
 work costs at 125k. Keep each session to one task and keep the orchestrating session
 thin: it decides, the agents read and write the code.
 
+The second idea: **you do not test, the AI proves.** Your job is to write acceptance
+criteria clear enough that a machine can check them, before any code exists. The AI's
+job is to show each one working (a request and its response, a screen, a command's
+output) and paste that proof in the PR. A criterion without proof is not done, whatever
+the code looks like; that is also how you review: criteria and evidence first, code only
+if they hold.
+
 ## 1. Start: one task, one session
 
 Open Claude Code in your home repo (this clone, or your own), not in a product repo: the
@@ -21,9 +28,15 @@ tasks carries all of them in every call; one that chained four cost more than ha
 ## 2. Plan: `/planner`
 
 `/planner <the requirement>`. It interviews you one question at a time, then writes a plan
-of blocks, each with acceptance criteria you can check from outside (a request and its
-response, a screen, a command's output). Read the plan and fix it now: a wrong decision
-costs a question here and a rebuild later.
+of blocks, each with acceptance criteria you can check from outside. Read the plan and
+fix it now: a wrong decision costs a question here and a rebuild later.
+
+The criteria are the contract, so they go in the tracker task, not only in the plan.
+Each one names an input and the observable result: "`POST /loans` without an amount
+returns 422 with `amount` in the errors", not "validate the form". A vague criterion
+lets a block pass without working. **Tests first**: the implementer writes the test that
+encodes each criterion before the code that makes it pass, and the tester proves it again
+from outside, on the running thing.
 
 The approved plan lands in `tmp/plans/` and the tracker task points at it. From then on
 the plan, not the conversation, is the source of truth: a fresh session can pick it up.
