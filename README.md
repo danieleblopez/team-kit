@@ -4,6 +4,9 @@ Skills, agents and working rules for Claude Code, taken from a setup used every 
 several production codebases. The goal is good work at a sane cost: most of what a session
 spends goes into re-reading its own context, so the rules here keep that context small.
 
+**Start with [`PLAYBOOK.md`](PLAYBOOK.md)**: how a task runs from idea to merged PR, with
+the commands at each step (`/planner`, `/goal`, `/compact`, `/clear`, `/handoff`).
+
 ## Install (5 minutes)
 
 ```sh
