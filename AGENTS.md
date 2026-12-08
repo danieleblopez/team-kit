@@ -22,6 +22,9 @@ skills, the agents and the map of repos. It holds no product code.
 - The VS Code setup (settings, extensions, theme) is in `vscode/`; its README says how
   to sync it.
 - Every incident that changes a rule goes in `docs/learned.md`, with how it is enforced.
+- Scratch: this repo's `tmp/` (gitignored) holds plans, handoffs, test reports and built
+  docs; the skills that write there say "the home repo" and mean this folder. A brief to an
+  agent working in another repo gives it this folder's absolute path.
 - Everything in this repo is in English: agents read it.
 
 ## Working with the user

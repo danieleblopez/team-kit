@@ -5,6 +5,9 @@ description: Review someone else's PR for the user's approval. Use when the user
 
 # Review a PR
 
+Assumes GitHub with `gh` authenticated, Jira or Asana as the tracker, and the branch
+flow in `AGENTS.md`. Another forge or tracker: swap the commands, keep the steps.
+
 Only a PR that requests the user as a reviewer gets a review (`gh search prs
 --review-requested=@me --state open`). One that does not, already approved by them
 included, is left alone unless the user names it.

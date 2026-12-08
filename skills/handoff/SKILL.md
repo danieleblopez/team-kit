@@ -28,7 +28,7 @@ Done when every item is either filled in or marked as none.
 
 ## 2. Write it
 
-`~/projects/home-repo/tmp/handoffs/YYYY-MM-DD-<task>.md`, in English, with those
+`tmp/handoffs/YYYY-MM-DD-<task>.md` in the home repo, in English, with those
 sections in that order and a **Load first** line: the skills and files the next session
 reads before acting (the plan file, the project's `.claude/CLAUDE.md`, `pull-request`
 when a PR is next).
@@ -46,7 +46,7 @@ Done when someone reading only the file could say what to do first and why.
 Give the user the path and the opening message for the new session, ready to paste:
 
 ```
-Read ~/projects/home-repo/tmp/handoffs/<file>.md and continue from its next step.
+Read <home repo absolute path>/tmp/handoffs/<file>.md and continue from its next step.
 ```
 
 Done when the user has both.

@@ -19,7 +19,8 @@ developer's own files, so `git pull` keeps updating the kit.
   `CLAUDE.md`, `settings.json` (its `env`, `permissions`, `hooks`, and whether it sets a
   permission mode), and every skill or agent whose name matches one in the kit.
 - How Claude Code is started: an alias, a launcher, `--dangerously-skip-permissions`.
-- The developer's repos: integration branch, tracker (Jira, Asana, Linear, none), CI,
+- The developer's repos, which go in their `REPOS.md` (copied from `REPOS.example.md`):
+  path, remote, integration branch, tracker (Jira, Asana, Linear, none), CI,
   commit language, who merges.
 - OS and shell, and whether Docker is available (`sharing` builds its PDF in Docker).
 

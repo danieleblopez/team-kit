@@ -60,7 +60,8 @@ with the reason; a criterion without evidence is not a pass.
 
 ## Evidence file
 
-Write the full evidence to `~/projects/home-repo/tmp/test-reports/<repo>-<branch>-<sha7>.md`:
+Write the full evidence to `tmp/test-reports/<repo>-<branch>-<sha7>.md` in the home repo
+(the absolute path is in your brief):
 each criterion with the commands and the output that decided it, the bugs with their steps
 to reproduce, and what you left behind (data, volumes, images). The implementer pastes from
 it into the PR.

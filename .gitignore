@@ -2,3 +2,5 @@
 tmp/
 .cache/
 __pycache__/
+# Tracked here; ignored in the exported team-kit, where each developer keeps their own.
+REPOS.md

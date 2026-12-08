@@ -5,6 +5,9 @@ description: When a PR may be opened and how it is written. Proof comes first. U
 
 # Pull request
 
+Assumes GitHub with `gh` (GitLab notes inline) and Jira or Asana for evidence
+attachments. Another forge or tracker: swap the commands, keep the steps.
+
 A PR asks the developer for approval. They decide from the description alone, without
 opening the diff or re-running anything. So the proof is pasted in the PR, and it exists
 before the PR does.

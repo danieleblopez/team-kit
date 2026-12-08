@@ -58,6 +58,7 @@ call, about three times what the same work costs at 125k. So:
 | `claude/CLAUDE.md` | User-level rules: context and cost |
 | `skills/` | `adopt-team-kit`, `planner`, `handoff`, `pull-request`, `review-pr`, `adr`, `sharing`, `writing-for-agents`, `session-replay` |
 | `agents/` | `implementer`, `reviewer`, `tester`: the build, review and test round |
+| `REPOS.example.md` | Copy to `REPOS.md` (gitignored) and list your repos: skills read it |
 | `AGENTS.md` | A full home-repo instruction file: the round, git, destructive actions. A template to adapt |
 | `.claude/settings.json` | `permissions.deny` rules that still block deploys, migrations, force pushes and `.env` reads when prompts are bypassed |
 | `scripts/usage_by_model.py` | Spend per model, role and agent from the local transcripts |

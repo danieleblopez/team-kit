@@ -82,13 +82,12 @@ and you have told the user the plan file's full path.
 Ask for approval by leaving plan mode (`ExitPlanMode`). Building starts when the user
 approves, and its first steps are, in order:
 
-1. Copy the plan to `home-repo/tmp/plans/<repo>-<task>-<slug>.md`. A plan that has more
+1. Copy the plan to `tmp/plans/<repo>-<task>-<slug>.md` in the home repo. A plan that has more
    than one file (scripts, backups, data) gets its own folder instead,
    `tmp/plans/<repo>-<task>-<slug>/`, holding `plan.md` and the rest; loose files make
    `tmp/plans/` impossible to navigate. A backup of production data goes there, locally,
-   never on the server.
-   (`billing-api-PROJ-123-event-outbox.md`), the one place plans are
-   kept. Plan mode can only write its own file, which lives outside the repos. `tmp/` is
+   never on the server. The home repo's `tmp/plans/` (e.g.
+   `billing-api-PROJ-123-event-outbox.md`) is the one place plans are kept. Plan mode can only write its own file, which lives outside the repos. `tmp/` is
    gitignored, so no product repo carries plan files.
 2. Reference that path in the tracker task, in a comment that also summarises the blocks
    and their acceptance criteria. The team reads the tracker, not the local file.
