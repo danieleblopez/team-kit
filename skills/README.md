@@ -18,6 +18,7 @@ does not.
 | `pull-request` | When a PR may be opened and how it is written: proof of every acceptance criterion first, then the developer's approval | automatic or `/pull-request` |
 | `handoff` | Close a session in a file the next one starts from: state, decisions, next step, what waits on whom | automatic or `/handoff` |
 | `session-replay` | Audit Sentry Session Replays to find funnel drop-offs, silent failures, UX blockers and Replay PII/config gaps, cross-referenced with the codebase | automatic or `/session-replay` |
+| `adopt-team-kit` | Review a developer's environment and install the team-kit: what fits as is, what to adapt, what is unsafe to copy | automatic or `/adopt-team-kit` |
 | `writing-for-agents` | Write a skill, an agent, an AGENTS.md or CLAUDE.md, or a doc an agent reads: where it goes, its pointer, its body, pruning | automatic or `/writing-for-agents` |
 
 A skill with `disable-model-invocation: true` in its frontmatter runs only when called by

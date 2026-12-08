@@ -8,8 +8,12 @@ spends goes into re-reading its own context, so the rules here keep that context
 
 ```sh
 git clone https://github.com/danieleblopez/team-kit.git ~/team-kit
-~/team-kit/install.sh
+cd ~/team-kit && claude
 ```
+
+Then run `/adopt-team-kit`. It reads your setup, sorts the kit into what fits as is, what
+to adapt and what is unsafe to copy, and installs only what you approve. To skip the
+review, run `~/team-kit/install.sh` directly.
 
 `install.sh` never overwrites anything you already have. It:
 
@@ -52,7 +56,7 @@ call, about three times what the same work costs at 125k. So:
 | Path | What |
 |---|---|
 | `claude/CLAUDE.md` | User-level rules: context and cost |
-| `skills/` | `planner`, `handoff`, `pull-request`, `review-pr`, `adr`, `sharing`, `writing-for-agents`, `session-replay` |
+| `skills/` | `adopt-team-kit`, `planner`, `handoff`, `pull-request`, `review-pr`, `adr`, `sharing`, `writing-for-agents`, `session-replay` |
 | `agents/` | `implementer`, `reviewer`, `tester`: the build, review and test round |
 | `AGENTS.md` | A full home-repo instruction file: the round, git, destructive actions. A template to adapt |
 | `.claude/settings.json` | `permissions.deny` rules that still block deploys, migrations, force pushes and `.env` reads when prompts are bypassed |
