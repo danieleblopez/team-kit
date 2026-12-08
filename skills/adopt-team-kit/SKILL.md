@@ -18,6 +18,10 @@ developer's own files, so `git pull` keeps updating the kit.
 - Config dir: `$CLAUDE_CONFIG_DIR` or `~/.claude`. Note what is already there:
   `CLAUDE.md`, `settings.json` (its `env`, `permissions`, `hooks`, and whether it sets a
   permission mode), and every skill or agent whose name matches one in the kit.
+- Accounts: whether the developer's Claude account and their GitHub or GitLab account are
+  their own or shared with someone. A Claude plan is for one person, and a shared login
+  mixes two people's work, so spend measurements and commit authorship stop meaning
+  anything.
 - How Claude Code is started: an alias, a launcher, `--dangerously-skip-permissions`.
 - The developer's repos, which go in their `REPOS.md` (copied from `REPOS.example.md`):
   path, remote, integration branch, tracker (Jira, Asana, Linear, none), CI,
@@ -53,6 +57,8 @@ Give the developer the three groups, one line per item, then:
 
 - each clash with an existing file, and the merge you propose;
 - for each "adapt" item, the concrete edit (the branch, the tracker, the merge rule);
+- a shared account, if there is one: say so first and recommend one account per person
+  before anything is installed; the kit's spend and authorship tooling assumes it;
 - for each "sensitive" item, what it changes and the safe alternative (start with
   `--safe`, list real repo paths in `safe.directory`, keep their own credential helper).
 

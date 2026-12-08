@@ -66,8 +66,9 @@ Then act on the verdict, with the review written in the PR's language:
 - **Request changes**: show the user the verdict and the draft, and post it
   (`--request-changes`) only when they say so.
 
-Once the review is on GitHub, close the loop on every task the PR covers, without asking;
-ask the user only when the verdict or the target state is unclear:
+Once the review is on GitHub, close the loop on every task the PR covers, without asking,
+whether or not the merge was delegated: the comment and the state change are part of
+the review the user asked for. Ask only when the verdict or the target state is unclear:
 
 - Comment on the task, as the user, in the tracker's language: the verdict, the PRs, and
   for changes requested the must-fix list in a line each (the PR review has the detail).
