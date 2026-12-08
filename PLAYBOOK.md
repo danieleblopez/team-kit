@@ -44,6 +44,37 @@ What keeps it cheap:
 - **At most two agents at once**, and heavy jobs (type checks, test suites, builds) one
   at a time: several sessions share the machine.
 
+### What to say during the round
+
+The session runs the round on its own once the plan is approved; these are the messages
+that steer it. Any language works.
+
+- **Blocks.** "Go block by block in plan order and report each one as it closes." Each
+  report gives the verdict, what the tester found, the PR link and the next block. Two
+  independent blocks may run at once; say "one at a time" when the machine is busy.
+- **Tests per block, the full suite per milestone.** The tester checks only the block's
+  own criteria. Regression, the full suite and performance run once at a milestone (an
+  MVP, a release, or the last block). "Tell me when the milestone closes."
+- **Test the real path.** "The end-to-end test is the one that counts": the tester
+  drives the running app, the API or the CLI the way a user would, not the unit tests.
+- **Evidence in the PR.** "Test the scenarios and put the evidence in the PR": every
+  criterion gets a capture, a response or a command output pasted in the description.
+- **Cut test time when it drags.** "Merge the blocks into bigger ones for a quick MVP",
+  "minimal tests, only the main path", "skip edge cases for now". Say it explicitly: by
+  default the tester is thorough.
+- **Money.** "Tests must not spend money: no paid API calls, no generated media; clean up
+  what you create." Paid tests wait for a day you plan them.
+- **A rule the tester keeps missing** becomes a line in the project's
+  `.claude/CLAUDE.md`, so every later block and tester starts with it: "write that as a
+  rule".
+
+### Reviewing PRs
+
+"Review the open PRs in <repo>" runs `review-pr` on each. Ask it to **start from the
+acceptance criteria**: a missing or unproven criterion means changes requested without
+reading the code, which saves the most tokens. "Approve them yourself if every criterion
+has evidence" delegates the approval; say so explicitly, or it waits for you.
+
 ## 4. Run it unattended: `/goal`
 
 Once the plan is approved, `/goal` lets the session work through it without you. It sets
