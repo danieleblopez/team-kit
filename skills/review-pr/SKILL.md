@@ -53,9 +53,10 @@ To the user, in Spanish, short:
 
 Then act on the verdict, with the review written in the PR's language:
 
-- **Approve**: post it and merge, without asking (`gh pr review <n> --approve --body-file
-  <file>`, then the repo's merge flow, e.g. its own review command's CHANGELOG step and
-  merge method). Merge only into the PR's sprint or integration branch, never `develop` or
+- **Approve**: post it (`gh pr review <n> --approve --body-file <file>`). Merge it only
+  when the user's instructions delegate merging to you; otherwise give the user the link
+  and stop. A delegated merge follows the repo's merge flow (e.g. its own review command's
+  CHANGELOG step and merge method) and goes only into the PR's sprint or integration branch, never `develop` or
   `main`. Before `--delete-branch`, retarget every open PR based on that branch to the
   merged PR's base (`gh pr edit <m> --base <base>`): GitHub closes a PR whose base
   branch is deleted.
@@ -72,10 +73,9 @@ ask the user only when the verdict or the target state is unclear:
   use the ticket assignee's accountId, or the PR author's when nobody is assigned.
 - Move the task to match:
 
-  - Jira, approved: to **QA** (in project AS the transition is `Code Review -> In Testing`).
-  - Jira, changes requested: to **Changes Requested** (in AS, `Request Changes`). List the
+  - Jira, approved: to **QA**; changes requested: to **Changes Requested**. List the
     issue's transitions if a name differs.
   - Asana: it has no review states; the comment is enough.
 
-Done when an approved PR is merged, or the user has the request-changes draft, and the
+Done when an approved PR is merged (or, without a delegated merge, the user has its link), or the user has the request-changes draft, and the
 task carries the comment and the state that match the verdict.
