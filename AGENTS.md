@@ -109,6 +109,12 @@ A project's own CLAUDE.md overrides these.
 A requirement becomes code in this order. You are the orchestrator: you brief the agents
 and read their reports, and you write no product code yourself during a round.
 
+**Small changes skip the round.** A change confined to one file, or mechanical (config,
+copy, a rename, a one-line fix, a dependency bump), is made by the session itself: it
+branches, makes the change, runs the repo's lint and tests, and opens the PR with the
+`pull-request` skill. No implementer, reviewer or tester. Anything touching auth, money,
+data or security never counts as small.
+
 1. **Plan**: load the `planner` skill whenever something needs planning, without waiting
    to be asked. Nothing is built before the user has confirmed the plan's idea.
 2. **Build**: one `implementer` per block, in plan order. Each brief carries
@@ -145,7 +151,9 @@ Keep your own context small: you decide with the user, the agents do the work. A
 agent for a short report (verdict, what fails, what is left) and read no file or diff an
 agent already summarised.
 
-Models: the session, the `tester` and the `reviewer` run on Opus. You choose the
+Models: the session and the `reviewer` run on Opus. The `tester` runs on Sonnet (its
+default), and on Opus only when the block has a UI to drive or a visual result to judge:
+pass `model: "opus"` for those. You choose the
 `implementer`'s model per block, starting from the plan's pick: Sonnet when the brief
 settles every decision, Opus when the block carries the risks of step 3 or a judgment the
 brief cannot settle. A block in doubt goes on Sonnet: Opus as the safe choice is what
