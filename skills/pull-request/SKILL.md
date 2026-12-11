@@ -31,7 +31,8 @@ Run the project's own checks too (tests, lint, types) and capture the result.
 
 A criterion you could not observe stops the PR. Tell the user which one and why.
 
-Done when every criterion has a capture taken on the commit the PR will point at.
+Done when every criterion has a capture taken on the commit the PR will point at, or on an
+earlier commit when nothing since touched that criterion's code.
 
 ## 2. Write it
 
