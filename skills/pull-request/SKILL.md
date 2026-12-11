@@ -16,8 +16,9 @@ before the PR does.
 
 When a tester ran, start from its folder, `tmp/evidence/<repo>-<branch>/` in the home
 repo: `pr-evidence.md` is already written as the "Acceptance criteria" section and the
-screenshots sit beside it. Check its first line names the branch's last commit; if not,
-re-run what changed since, or ask for a new tester run. Then fill only what it lacks.
+screenshots sit beside it. Check its first line names the branch's last commit, and that
+no criterion run on an older sha had its code touched since; re-run those, or ask for a
+new tester run. Then fill only what it lacks.
 
 Otherwise, run the work on the branch's last commit and watch every acceptance criterion pass: the
 real request against the running service, the real page in a browser, the real command.

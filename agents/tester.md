@@ -62,11 +62,13 @@ with the reason; a criterion without evidence is not a pass.
 ## Evidence file
 
 One folder per branch: `tmp/evidence/<repo>-<branch>/` in the home repo (the absolute
-path is in your brief; `/` in the branch name becomes `-`). Each round overwrites it, so
-it always holds the latest run only.
+path is in your brief; `/` in the branch name becomes `-`). It always holds one complete
+package for the PR: every criterion, with the latest evidence for each. A re-test
+replaces the sections of the criteria it re-ran and keeps the others as they are.
 
 - `pr-evidence.md`: ready to paste into the PR's "Acceptance criteria" section. First
-  line: `Tested on <sha7> (<branch>)`. Then each criterion as a heading with its verdict,
+  line: `Tested on <sha7> (<branch>)`, the latest commit you ran. Then each criterion as a
+  heading with its verdict and the sha it was last run on,
   and beneath it the command and its real output, cut down to the lines that decide it,
   or the screenshot's file name with one sentence on what to look at. Then the project's
   own checks (tests, lint, types) with their result, and a "Not proven" list.

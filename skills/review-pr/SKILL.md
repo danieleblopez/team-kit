@@ -56,7 +56,10 @@ To the user, in Spanish, short:
 
 Then act on the verdict, with the review written in the PR's language:
 
-- **Approve**: post it (`gh pr review <n> --approve --body-file <file>`). Merge it only
+- **Approve**: post it (`gh pr review <n> --approve --body-file <file>`) only when the
+  user's instructions delegate approval to you ("approve them yourself if every criterion
+  has evidence"); otherwise show the user the verdict and the draft, and post it when they
+  say so. Merge it only
   when the user's instructions delegate merging to you; otherwise give the user the link
   and stop. A delegated merge follows the repo's merge flow (e.g. its own review command's
   CHANGELOG step and merge method) and goes only into the PR's sprint or integration branch, never `develop` or
