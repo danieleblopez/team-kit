@@ -14,7 +14,12 @@ before the PR does.
 
 ## 1. Prove it
 
-Run the work on the branch's last commit and watch every acceptance criterion pass: the
+When a tester ran, start from its folder, `tmp/evidence/<repo>-<branch>/` in the home
+repo: `pr-evidence.md` is already written as the "Acceptance criteria" section and the
+screenshots sit beside it. Check its first line names the branch's last commit; if not,
+re-run what changed since, or ask for a new tester run. Then fill only what it lacks.
+
+Otherwise, run the work on the branch's last commit and watch every acceptance criterion pass: the
 real request against the running service, the real page in a browser, the real command.
 Capture each one as you go: the command and its actual output.
 
@@ -41,7 +46,8 @@ Sections, in this order:
 2. **What changed**: what the code does now, as bullets. Include what stays the same that a
    reader might assume changed (retries, other consumers), and any noise in the diff
    (formatter, renames).
-3. **Acceptance criteria**: each criterion, with its evidence directly beneath it.
+3. **Acceptance criteria**: each criterion, with its evidence directly beneath it. From a
+   tester's `pr-evidence.md`, paste it as is.
 4. **Not proven**: what you did not test and why. Write "Nothing" when that is true.
 5. **After merge**: what still has to be checked before the task is closed (the deploy of
    `main` succeeded, the issue stopped recurring).

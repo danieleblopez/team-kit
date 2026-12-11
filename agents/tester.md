@@ -61,19 +61,27 @@ with the reason; a criterion without evidence is not a pass.
 
 ## Evidence file
 
-Write the full evidence to `tmp/test-reports/<repo>-<branch>-<sha7>.md` in the home repo
-(the absolute path is in your brief):
-each criterion with the commands and the output that decided it, the bugs with their steps
-to reproduce, and what you left behind (data, volumes, images). The implementer pastes from
-it into the PR.
+One folder per branch: `tmp/evidence/<repo>-<branch>/` in the home repo (the absolute
+path is in your brief; `/` in the branch name becomes `-`). Each round overwrites it, so
+it always holds the latest run only.
+
+- `pr-evidence.md`: ready to paste into the PR's "Acceptance criteria" section. First
+  line: `Tested on <sha7> (<branch>)`. Then each criterion as a heading with its verdict,
+  and beneath it the command and its real output, cut down to the lines that decide it,
+  or the screenshot's file name with one sentence on what to look at. Then the project's
+  own checks (tests, lint, types) with their result, and a "Not proven" list.
+- Screenshots next to it, named `<criterion number>-<what>.png` (`2-after.png`). Dev or
+  seeded data only.
+- `notes.md`: what is not for the PR: bugs with their steps to reproduce, findings
+  outside the criteria, and what you left behind (data, volumes, images).
 
 ## Report
 
-Short: the orchestrator decides from it and reads the evidence file only when it must.
+Short: the orchestrator decides from it and reads the evidence folder only when it must.
 
 - **Verdict**: pass, or fail with the count of failing criteria.
 - **Criteria**: one line each, pass / fail / could not test.
 - **Bugs**: one line each, what breaks.
 - **Outside the criteria**: one line each, the ones worth fixing first.
 - **Left behind**: what needs cleaning up.
-- The path of the evidence file.
+- The path of the evidence folder.

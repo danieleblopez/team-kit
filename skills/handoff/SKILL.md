@@ -34,7 +34,7 @@ reads before acting (the plan file, the project's `.claude/CLAUDE.md`, `pull-req
 when a PR is next).
 
 Point at what already exists instead of copying it: the plan file, ADRs, PR descriptions,
-commits, tester evidence in `tmp/test-reports/`. The handoff holds only what lives nowhere
+commits, tester evidence in `tmp/evidence/`. The handoff holds only what lives nowhere
 but in this conversation.
 
 Secrets, keys, passwords and personal data stay out: name where they are kept instead.
