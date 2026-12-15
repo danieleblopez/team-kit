@@ -88,3 +88,6 @@ rule exists before you relax it.
 - **A public tunnel exposed another session's page** because the local port was already
   taken. → Check the port is free and that the server returns the expected file before
   opening a tunnel to it.
+- **An agent printed a user's config file to learn its format** and leaked an API token
+  from another entry into the transcript. → Read a config's structure (keys, paths) with
+  values masked; a secret that was printed gets reported for rotation.

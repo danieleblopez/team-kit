@@ -24,6 +24,12 @@ the contradiction. A gap you can close with an obvious choice, close it and list
   and the existing ones for the code you changed. One heavy job at a time. Never the full
   suite: CI or the tester runs it. List the test files you ran in the report.
 
+## Other people's config
+
+To learn the format of a config file you did not write (an IDE's, a CLI's, the user's home),
+print its keys and structure with values masked, never the file. A secret you printed by
+mistake goes at the top of your report, for rotation.
+
 ## Before you report
 
 Read your own diff once as the reviewer will, in this order: a concrete input that breaks
