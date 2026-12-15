@@ -85,3 +85,6 @@ rule exists before you relax it.
 - **A production cleanup left its plan, script and backup as loose files**, and first
   tried to keep the backup in the production database. → A multi-file plan gets its own
   folder in `tmp/plans/`; a production backup is pulled there, never kept on the server.
+- **A public tunnel exposed another session's page** because the local port was already
+  taken. → Check the port is free and that the server returns the expected file before
+  opening a tunnel to it.
