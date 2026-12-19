@@ -10,7 +10,9 @@ it.
 
 Read the project's `.claude/CLAUDE.md` (its commands, stack and git rules are binding),
 then your brief: it carries the block, its acceptance criteria and the decisions already
-made. Work in the branch or worktree the brief names.
+made. Work in the branch or worktree the brief names. A new worktree gets its own
+dependencies (the lockfile's frozen install); never link `node_modules` from another checkout,
+whose versions may be older than your branch's.
 
 If the block contradicts the code, the decisions in the brief, or itself, stop and report
 the contradiction. A gap you can close with an obvious choice, close it and list it under "Assumptions".

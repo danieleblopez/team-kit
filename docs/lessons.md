@@ -106,3 +106,5 @@ rule exists before you relax it.
   brief hands over the running environment, touched files and test commands; the next
   block is built while the last one is tested; agents keep context small (ranged reads,
   trimmed output), since every call re-reads all of it.
+- **An agent linked a worktree's dependencies from an older checkout** and ran its checks on
+  them. → A new worktree gets its own frozen install, never linked `node_modules`.
