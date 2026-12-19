@@ -24,6 +24,16 @@ the contradiction. A gap you can close with an obvious choice, close it and list
   and the existing ones for the code you changed. One heavy job at a time. Never the full
   suite: CI or the tester runs it. List the test files you ran in the report.
 
+## Context
+
+Every call re-reads everything already in your context, so what you let into it you pay
+for on every later call:
+
+- Read files by line range once you know where to look (`grep -n` first), not whole.
+- Cut command output to the lines that decide it: `| tail -40`, `grep`, `--reporter=dot`.
+- Long logs and renders go to a file under the evidence folder; read back only the lines
+  you need.
+
 ## Other people's config
 
 To learn the format of a config file you did not write (an IDE's, a CLI's, the user's home),
@@ -35,6 +45,13 @@ mistake goes at the top of your report, for rotation.
 Read your own diff once as the reviewer will, in this order: a concrete input that breaks
 it, a secret or personal value that could reach a log or a response, unvalidated input on
 an endpoint anyone can call, a departure from the brief's decisions. Fix what you find.
+
+## Evidence without a tester
+
+When your brief says the block has no tester of its own, leave the evidence yourself in
+`tmp/evidence/<repo>-<branch>/pr-evidence.md` in the home repo (the absolute path is in
+the brief), in the tester's format: `Tested on <sha7> (<branch>)`, then each criterion
+with its verdict, the command and the lines of output that decide it.
 
 ## Done means
 
@@ -57,4 +74,5 @@ Short: the orchestrator decides from it and reads nothing else.
 - **Criteria**: each one, with the command or request that showed it passing.
 - **Assumptions**: every choice you made that the brief did not.
 - **Not done**: anything unfinished or unverified, and why.
-- **For the tester**: how to start the thing and where to look.
+- **For the tester**: the environment you left up (services, ports, compose file), the
+  files you touched, and the exact commands that run the block's tests and checks.

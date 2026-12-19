@@ -99,3 +99,10 @@ rule exists before you relax it.
   commands in every brief; an agent silent for 30 minutes gets checked and replaced.
 - **Asked to clean its own temp files, an agent deleted other sessions' too.** → Agents
   delete only exact paths they created; shared space goes to the user as an inventory.
+- **A round spent a third of its budget on testers running the top model** because "has a
+  UI to drive" covered almost every block, and each tester rediscovered the environment the
+  implementer had just built. → Top-model testers only for visual or aesthetic verdicts;
+  low-risk blocks carry the implementer's own evidence to the milestone test; the tester
+  brief hands over the running environment, touched files and test commands; the next
+  block is built while the last one is tested; agents keep context small (ranged reads,
+  trimmed output), since every call re-reads all of it.

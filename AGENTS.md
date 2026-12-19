@@ -121,7 +121,9 @@ data or security never counts as small.
    to be asked. Nothing is built before the user has confirmed the plan's idea.
 2. **Build**: one `implementer` per block, in plan order. Each brief carries
    the block, its acceptance criteria and the decisions that bear on it, so the agent
-   needs no other file. Two blocks that do not depend on each other and touch different
+   needs no other file. Keep blocks small enough for one implementer to finish in about
+   100 calls: an agent re-reads its whole context on every call, so at 150–250 calls
+   most of a block's cost is that re-reading. Two blocks that do not depend on each other and touch different
    files run at once, without asking, each in its own worktree; never more than two
    agents of any role at once.
 3. **Review**: the `reviewer` on the block's diff, when the block carries risk: auth,
@@ -133,8 +135,14 @@ data or security never counts as small.
    security; otherwise the tester checks them. A finding
    that can recur becomes a rule in the project's `.claude/CLAUDE.md`, so later blocks
    are born meeting it.
-4. **Test**: the `tester` on the reviewed block, with the implementer's report in its brief.
-   Per block it checks that block's criteria only, reusing the test environment earlier
+4. **Test**: a block that touches no auth, money, data or security, and changes no call
+   between two repos, gets no tester of its own: the implementer leaves the evidence of
+   each criterion in the evidence folder, and the milestone tester checks it. Every other
+   block gets the `tester`, with the implementer's report in its brief, including the
+   environment it left up (services, ports, compose file), the files it touched and the
+   exact test commands, so the tester starts nothing and searches for nothing. While a
+   block is in test, the next block's implementer starts: a test is a wait, and a round
+   that waited on every test ran 8 hours without finishing its plan. Per block it checks that block's criteria only, reusing the test environment earlier
    blocks left up. The cross-block checks (regression of earlier blocks, performance
    budgets, full suite) run once per milestone: a brief that says "milestone check" and
    lists the blocks. The plan names the milestones (an MVP, a release); without one, the
@@ -157,8 +165,9 @@ agent for a short report (verdict, what fails, what is left) and read no file or
 agent already summarised.
 
 Models: the session and the `reviewer` run on Opus. The `tester` runs on Sonnet (its
-default), and on Opus only when the block has a UI to drive or a visual result to judge:
-pass `model: "opus"` for those. You choose the
+default), and on Opus only when the verdict is a visual or aesthetic judgment (a look, an
+animation, a render's quality): pass `model: "opus"` and say why in the brief. Driving a
+UI with Playwright is not a reason: Opus testers were 32% of a $218 round. You choose the
 `implementer`'s model per block, starting from the plan's pick: Sonnet when the brief
 settles every decision, Opus when the block carries the risks of step 3 or a judgment the
 brief cannot settle. A block in doubt goes on Sonnet: Opus as the safe choice is what

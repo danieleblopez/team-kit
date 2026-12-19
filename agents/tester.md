@@ -23,6 +23,19 @@ and list them under "Left behind"; stop them only when your brief says the miles
 closed. Processes nothing else will reuse (browsers, one-off scripts) you stop before you
 report.
 
+## Context
+
+Every call re-reads everything already in your context, so what you let into it you pay
+for on every later call:
+
+- Read files by line range once you know where to look (`grep -n` first), not whole.
+- Cut command output to the lines that decide it: `| tail -40`, `grep`, `--reporter=dot`.
+- Long logs and renders go to a file under the evidence folder; read back only the lines
+  you need.
+
+Start from the implementer's report: it names the environment it left up, the files it
+touched and the test commands. Use them as given; search or rebuild only what they miss.
+
 ## What you check
 
 1. Every acceptance criterion, exercised for real: an HTTP request against the running
