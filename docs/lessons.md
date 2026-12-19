@@ -91,3 +91,11 @@ rule exists before you relax it.
 - **An agent printed a user's config file to learn its format** and leaked an API token
   from another entry into the transcript. → Read a config's structure (keys, paths) with
   values masked; a secret that was printed gets reported for rotation.
+- **A multi-block round crawled** because every per-block test brief asked for the full
+  suites and a render, two or three times per block, on a loaded shared machine. → A block's
+  tester runs only what the block touched; full suites and regression run once per
+  milestone. A fix with its own red/green test gets a narrow re-check.
+- **An agent hung for hours on a long command** and nobody looked. → Hard timeouts on long
+  commands in every brief; an agent silent for 30 minutes gets checked and replaced.
+- **Asked to clean its own temp files, an agent deleted other sessions' too.** → Agents
+  delete only exact paths they created; shared space goes to the user as an inventory.

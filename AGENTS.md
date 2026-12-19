@@ -78,6 +78,8 @@ Deleting, purging, overwriting, resetting:
 3. Run user-space deletions yourself. For anything that needs `sudo`, hand the user one
    copy-pasteable command.
 4. Prefer `remove` over `purge` when data is involved, and say what survives on disk.
+5. A brief never asks an agent to clean shared space (`/tmp`, volumes, caches): only the
+   exact paths it created. Anything else goes in its report, for the user's numbered pick.
 
 Never `rm -rf ~/.claude`: both accounts live in `~/.claude/workspaces/`.
 
@@ -137,7 +139,10 @@ data or security never counts as small.
    budgets, full suite) run once per milestone: a brief that says "milestone check" and
    lists the blocks. The plan names the milestones (an MVP, a release); without one, the
    last block of the plan is the milestone. Say "milestone closed" in that brief so the
-   tester tears the environment down.
+   tester tears the environment down. A block brief never asks for the full suites or a
+   render of earlier blocks: the tester's own rules already skip them, and a brief that
+   asks overrides them (a round took 7 h for six blocks that way). A fix proven by its own
+   red/green unit test gets a narrow re-check of that item only, not a new full test.
 5. **Fix**: failures go back to an `implementer` as a brief quoting the evidence, then
    through test again, and through review under the rule in step 3. A block is closed when the reviewer approves, if it
    was reviewed, and the tester's verdict is pass.
@@ -161,6 +166,10 @@ puts UI and feature blocks on Opus. Sonnet does well on a detailed brief, so the
 plan and the brief; Opus implementers were 40% of all spend. A Sonnet block that fails
 review or test twice on the same criterion goes to a fresh Opus implementer. Never launch any
 agent on Fable: it bills usage credits. Name the model of each agent in the report.
+
+Stalls: every brief gives long commands a hard `timeout 600`. An agent with no commit or
+report for 30 minutes gets checked; if it is stuck, stop it and hand its pushed work to a
+fresh agent. One implementer hung three hours on a render before anyone looked.
 
 Resuming: every call of a resumed agent re-reads its whole context, so a block resumed
 three to five times cost $17–28 against $1–5 for one resumed once or twice. Resume an
