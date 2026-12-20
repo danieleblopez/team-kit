@@ -43,19 +43,23 @@ The error message says what to do instead, not only what is banned: agents read 
 Example: "Do not import `src/main/` from the renderer. Expose the call through
 `src/preload/` and use `window.api`."
 
+Scope the rule to the code that must obey it (only the folder that consumes), and match
+what it forbids by its full path, so a folder with a similar name elsewhere is not caught.
+
 Done when the repo's normal check command runs the new check.
 
 ## 4. Prove it
 
 Write a bad example and a corrected one. Run the check on both and keep both outputs: the
 bad one fails with your message, the good one passes. Keep the bad example as a fixture
-or test in the repo when the layer allows it, so the rule is tested too.
+or test in the repo when the layer allows it, so the rule is tested too; exclude that
+fixture from the repo's own lint run, or the repo's check fails on it.
 
 Done when both outputs are captured.
 
 ## 5. Handle existing hits
 
-Run the check over the whole repo.
+Run the check over the whole repo with its normal command, and count the hits per file.
 
 - Few hits and each fix is mechanical: fix them in the same PR.
 - Otherwise: set the rule to warn, list the hits with counts per file in the PR, and add
