@@ -75,6 +75,24 @@ Write it to the plan file that plan mode names:
     Opus when the block carries auth, money, data or security risk, or a design choice
     the plan could not settle. One line of reason.
 - **Open questions**: what is unanswered, and who can answer it.
+- **Unattended block**: end every plan with one fenced `yaml` block, the plan's last, that
+  mirrors the blocks. `unattended` reads it, and nothing runs if it does not validate. `model`
+  is the block's implementer model; `risk` is true when the block touches auth, money, data or
+  security. `base` is the integration branch, never `main`, `master` or `production`.
+
+  ```yaml
+  unattended:
+    repo: /absolute/path/to/repo      # an existing git repo
+    base: develop
+    blocks:
+      - id: login-endpoint            # kebab-case, unique
+        title: Login endpoint
+        depends_on: []                # ids of other blocks, no cycles
+        model: opus                   # sonnet | opus
+        risk: true
+        criteria:                     # the block's acceptance criteria
+          - POST /auth/login without a password returns 422
+  ```
 
 One block fits one implementer session. The first block tests the riskiest assumption.
 
