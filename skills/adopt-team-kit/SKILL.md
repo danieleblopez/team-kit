@@ -41,7 +41,6 @@ rules more urgent, not less).
 | **As is** | `claude/CLAUDE.md`, the `CLAUDE_CODE_AUTO_COMPACT_WINDOW` setting, skills `planner`, `handoff`, `adr`, `writing-for-agents`, `sharing`, agents `implementer`, `reviewer`, `tester`, `scripts/usage_by_model.py` | Generic: they assume no repo, tracker or branch flow |
 | **Adapt** | `AGENTS.md` | Encodes the author's repos, branch flow, models and review round |
 | | `pull-request`, `review-pr` | Assume `gh`, an integration branch and Jira or Asana. `review-pr` merges only when the developer's instructions delegate merging |
-| | `session-replay` | Useful only with Sentry Session Replay |
 | | `.claude/settings.json` `permissions.deny` | Lists deploy, migration and publish commands for npm, pnpm, Prisma, Drizzle and Laravel; add the team's own |
 | **Sensitive** | `shell/claude-launcher.zsh` | Starts Claude Code with `--dangerously-skip-permissions` by default |
 | | `git/.gitconfig` | `safe.directory = *` turns off git's ownership check in every repo; its credential helpers replace the developer's |

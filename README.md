@@ -59,7 +59,7 @@ call, about three times what the same work costs at 125k. So:
 | Path | What |
 |---|---|
 | `claude/CLAUDE.md` | User-level rules: context and cost |
-| `skills/` | `adopt-team-kit`, `planner`, `handoff`, `pull-request`, `review-pr`, `adr`, `sharing`, `writing-for-agents`, `session-replay` |
+| `skills/` | `adopt-team-kit`, `planner`, `handoff`, `pull-request`, `review-pr`, `adr`, `sharing`, `writing-for-agents` |
 | `agents/` | `implementer`, `reviewer`, `tester`: the build, review and test round |
 | `REPOS.example.md` | Copy to `REPOS.md` (gitignored) and list your repos: skills read it |
 | `docs/lessons.md` | The incidents behind the rules: read it before relaxing one |
