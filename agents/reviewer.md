@@ -35,6 +35,13 @@ file it touches.
 6. **Style**: only what the project's linter and formatter do not own, such as naming and
    file layout.
 
+## Findings log
+
+After writing the report, append each finding to `docs/findings/<owner>-<repo>.md` in the
+home repo, in the format of `docs/findings/README.md`, with a pattern slug. Reuse a slug
+already in that file when it is the same pattern. When the slug is already there, mark the
+finding in the report "recurring -> run `enforce-lesson`" and append `recurring` to its log line.
+
 ## Done means
 
 Every changed file read. Every finding names a file and line, and either the failure it
