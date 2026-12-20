@@ -33,11 +33,19 @@ if ((${#stale[@]})); then
         done' sh "${stale[@]}"
 fi
 
-docker run --rm -u "$(id -u):$(id -g)" \
-  -v "$dir:/work:ro" -v "$(dirname "$out"):/out" "$CHROME_IMAGE" \
-  --no-sandbox --headless --disable-gpu --no-pdf-header-footer \
-  --run-all-compositor-stages-before-draw --virtual-time-budget=5000 \
-  --print-to-pdf="/out/$(basename "$out")" file:///work/index.html 2>/dev/null
+# Chromium prints nothing, and still exits 0, when --virtual-time-budget meets a page with
+# large images (screenshots): print again without it, and fail if there is still no PDF.
+print_pdf() {
+  docker run --rm -u "$(id -u):$(id -g)" \
+    -v "$dir:/work:ro" -v "$(dirname "$out"):/out" "$CHROME_IMAGE" \
+    --no-sandbox --headless --disable-gpu --no-pdf-header-footer \
+    --run-all-compositor-stages-before-draw "$@" \
+    --print-to-pdf="/out/$(basename "$out")" file:///work/index.html 2>/dev/null
+}
+rm -f "$out"
+print_pdf --virtual-time-budget=5000
+[[ -s "$out" ]] || print_pdf
+[[ -s "$out" ]] || { echo "Chromium wrote no PDF for $dir/index.html" >&2; exit 1; }
 
 html=${out%.pdf}.html
 python3 -I - "$dir" "$html" <<'PY'
