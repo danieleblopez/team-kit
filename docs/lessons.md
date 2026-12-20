@@ -21,6 +21,10 @@ rule exists before you relax it.
   full suite is the tester's.
 - **Review, fix and re-review loops took 1–2 hours each.** → One review per block; a
   second pass only when the fixes change the design or touch money or security.
+- **A security-heavy block built on the cheaper model, with a top-model reviewer**, cost
+  about a third of its top-model siblings and still closed after two review rounds. → The
+  risk is covered by the reviewer; the implementer's model follows the brief's precision,
+  not the block's risk alone.
 
 ## Testing and proof
 
@@ -40,6 +44,10 @@ rule exists before you relax it.
 - **No ticket could be closed at the end of a sprint**: the rule asked for proof in a dev
   environment that did not have the sprint deployed. → Proof counts in dev or in a local
   run of the sprint branch; unit tests count only when the criterion itself is a test.
+- **Every review round on a sandbox's security blocks found real holes** (path escapes
+  through symlinks, a verdict read from the wrong message, a FIFO that hung the host). →
+  Security blocks keep their review rounds until a round comes back clean; do not cut them
+  to save spend.
 
 ## Money
 
@@ -66,6 +74,21 @@ rule exists before you relax it.
   states it.
 - **Evidence screenshots were pushed to throwaway branches** in product repos. → Evidence
   images go to the tracker task or the MR's uploads, never to a branch.
+
+## Agents running unattended
+
+- **A sandboxed agent's output was read on the host as if it were trusted**: a branch could
+  move after review, a session could change the CI workflow that judges it, and file lists
+  broke on odd names. → Treat everything a sandboxed agent writes as hostile input: pin the
+  commit the reviewer and tester passed and merge only that, refuse changes to CI
+  workflows, read git file lists with `-z`, open files without following links or blocking.
+
+## Lint and code quality
+
+- **A strict rule set was switched on at error across three repos** and the scope changed
+  twice mid-run (warn, then fix, then measure only) once the counts came in: from 160 errors
+  in one repo to over 17,000 in another. → Measure the lint debt per repo first; the count
+  decides between error with a fix plan and warn with a ratchet.
 
 ## The machine and the workspace
 
