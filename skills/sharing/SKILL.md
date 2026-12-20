@@ -112,7 +112,7 @@ the cut pass is done.
 ```
 
 It renders each `diagrams/*.mmd` to SVG and prints `index.html` to PDF with Chromium,
-both in Docker, and writes `<out>.html` beside the PDF: the same page with its diagrams
+both in Docker, and writes `<out>.html` beside the PDF: the same page with its diagrams and local images
 inlined, so it opens on its own. Default output: `<home-repo>/tmp/docs/<doc-dir>.pdf`; it
 prints the Windows paths too.
 

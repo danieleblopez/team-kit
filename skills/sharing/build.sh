@@ -3,7 +3,7 @@
 #   build.sh <doc-dir> [out.pdf]
 # <doc-dir> holds index.html and, optionally, diagrams/*.mmd. Each diagram is rendered to
 # diagrams/<name>.svg next to its source, then Chromium prints index.html to the PDF, and a
-# self-contained copy of index.html (diagrams inlined as data URIs) is written beside the PDF
+# self-contained copy of index.html (diagrams and local images inlined as data URIs) is written beside the PDF
 # as <out>.html, so it opens on its own and in claude-shell's sandboxed viewer.
 # Default output: <home-repo>/tmp/docs/<doc-dir name>.pdf
 set -euo pipefail
@@ -47,10 +47,13 @@ def inline(m):
     f = src / m.group(2)
     if not f.is_file():
         return m.group(0)
+    mime = {"svg": "image/svg+xml", "png": "image/png", "jpg": "image/jpeg",
+            "jpeg": "image/jpeg", "webp": "image/webp"}[f.suffix[1:].lower()]
     data = base64.b64encode(f.read_bytes()).decode()
-    return f'{m.group(1)}data:image/svg+xml;base64,{data}{m.group(3)}'
+    return f'{m.group(1)}data:{mime};base64,{data}{m.group(3)}'
 page = (src / "index.html").read_text(encoding="utf-8")
-dst.write_text(re.sub(r'(src=")(diagrams/[^"]+\.svg)(")', inline, page), encoding="utf-8")
+local_img = r'(src=")([\w./-]+\.(?:svg|png|jpe?g|webp))(")'
+dst.write_text(re.sub(local_img, inline, page, flags=re.I), encoding="utf-8")
 PY
 
 echo "pdf      $out"
