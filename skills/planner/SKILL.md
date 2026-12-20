@@ -38,6 +38,10 @@ moves the frontier: recompute it before the next question.
   trade-off), ask for its reason and the options it beat right then, while they are fresh,
   and keep them in the user's own substance for the plan.
 
+Spend the interview where a mistake costs most: the chance a decision gets redone times
+what redoing it costs. Data schemas, public APIs and anything other repos call get every
+question; copy, colours and layout get a default and a line in the plan.
+
 Branches to cover: user and goal · in and out of scope · data · outside systems · limits
 (deadline, stack, money, legal) · how we know it works.
 

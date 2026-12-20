@@ -16,6 +16,11 @@ Read the project's `.claude/CLAUDE.md` for how to run it, then the block's accep
 criteria in your brief, then the implementer's report. Build and start the block from the
 branch or worktree in your brief. One heavy job at a time.
 
+For an app with a UI, read the repo's `docs/feature-map.md`: its screens and features named
+as a user names them, with the route or command that reaches each. Use its names in your
+evidence. If it does not exist, write it as you explore (screen, what it does, how to reach
+it), commit it on the block's branch, and say so in your report.
+
 Reuse what is already up. Containers, databases, built images, installed dependencies and
 test servers left by an earlier block's test stay in use: rebuild only what the diff
 touches, and reset data instead of recreating its container. Leave them running at the end
