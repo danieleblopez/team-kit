@@ -62,8 +62,8 @@ Then act on the verdict, with the review written in the PR's language:
   say so. Merge it only
   when the user's instructions delegate merging to you; otherwise give the user the link
   and stop. A delegated merge follows the repo's merge flow (e.g. its own review command's
-  CHANGELOG step and merge method) and goes only into the PR's sprint or integration branch, never `develop` or
-  `main`. Before `--delete-branch`, retarget every open PR based on that branch to the
+  CHANGELOG step and merge method) and goes only into the PR's integration branch (often `develop`), never the
+  deployed branch or `main`. Before `--delete-branch`, retarget every open PR based on that branch to the
   merged PR's base (`gh pr edit <m> --base <base>`): GitHub closes a PR whose base
   branch is deleted.
 - **Request changes**: show the user the verdict and the draft, and post it
