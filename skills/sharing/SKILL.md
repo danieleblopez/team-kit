@@ -22,44 +22,59 @@ broad sweep of a repo, launch an Explore agent and keep its conclusions.
 
 Done when you can state in one line who reads it and what they will know or decide.
 
-## 2. Agree the outline
+## 2. State the problem, then the outline
 
-Propose the sections with one line each and let the user adjust them before writing.
-Usual cuts, to adapt:
+Write the brief first, three lines in the reader's words: **the problem** (what happens
+today, with a number or a concrete case), **the proposal** (what we do, in one sentence),
+**what we need** (what the reader decides or does, and by when). A report swaps the
+proposal for the result. If one of the three will not fit in a sentence, the thinking is
+not done: settle it with the user before writing anything else.
 
-- **Architecture or design**: summary, context, components, main flows, data, decisions
-  (linking the ADRs), risks and open questions.
-- **Proposal**: the problem, what we propose, what it costs and how long, the
-  alternatives, what we need from the reader.
-- **Report or status**: what was done, the result with its numbers, what is pending and
-  who owns it, the risks.
+Then propose the sections, each titled with its point ("La API pierde pedidos al
+reiniciar", not "Contexto"), with one line each and the visual it carries. Usual cuts, to
+adapt:
+
+- **Architecture or design**: components, main flows, data, decisions (linking the ADRs),
+  risks.
+- **Proposal**: the problem shown, what we propose, cost and time, alternatives.
+- **Report or status**: the result with its numbers, what is pending and who owns it.
 - **Onboarding guide**: what the system is, how to run it, where things are, who to ask.
 
-Drop any section that has nothing to say for this reader.
+Drop every section that adds nothing for this reader. Aim for two pages; past four, cut
+or split.
 
-Done when the user accepts the outline.
+Done when the user accepts the brief and the outline.
 
-## 3. Draw the diagrams
+## 3. Make the visuals
 
-Only where a picture says it faster than text. One Mermaid file per diagram in
-`diagrams/<name>.mmd`, each showing one idea:
+The reader looks before reading: each section carries one visual unless it is clearer
+without. Pick the smallest view that makes its point:
 
-- `flowchart` for components and what talks to what;
-- `sequenceDiagram` for a request or a process step by step;
-- `erDiagram` for data;
-- `stateDiagram-v2` for a lifecycle.
+- **A number that matters**: `.kpis` (up to four big figures with a label).
+- **A change or a choice**: `.compare` (before/after, option A/option B).
+- **What talks to what, or a process**: Mermaid in `diagrams/<name>.mmd`: `flowchart`,
+  `sequenceDiagram`, `erDiagram`, `stateDiagram-v2`. Under about twelve nodes; split a
+  bigger one.
+- **Numbers over time or across items**: a chart, made by the `dataviz` skill as inline
+  SVG.
+- **A screen, a component, a page**: a real screenshot or mockup (`img.shot`), cropped to
+  what the section is about, with dev or seeded data.
+- **A layout or concept no diagram fits**: hand-drawn inline SVG in the template's palette.
 
-Keep each under about twelve nodes; split a bigger one. Labels in the document's
-language, named as the reader names things. Use `archify` only when the user asks for a
-more polished diagram; it takes the same Mermaid source.
+Labels in the document's language, named as the reader names things. Every caption says
+what to look at, not what the figure is ("El 70 % de los errores sale del mismo paso",
+not "Diagrama de errores").
 
-Done when every diagram the outline calls for exists and matches the code.
+Done when every section that needs one has its visual, and each matches the code or the
+data.
 
 ## 4. Write it
 
-Copy `template.html` (beside this file) to `index.html` and fill it in: the cover, then
-one `<h2>` per section, diagrams as `<figure>` with `diagrams/<name>.svg` and a caption.
-Use `.note` for a decision or a warning the reader must not miss.
+Copy `template.html` (beside this file) to `index.html` and fill it in. There is no cover
+page: page 1 is the masthead (title, reader, date), the `.brief` from step 2 and the first
+visual, and a reader who stops there knows the problem and what is asked of them. Then one
+`<h2>` per section, its first sentence (`.lead`) saying the point. Use `.note` for a
+decision the reader must not miss, `.note.warn` for a risk.
 
 Write by these rules:
 
@@ -84,7 +99,11 @@ Write by these rules:
   natural number, a table when the reader compares rows. No emojis, straight quotes, no
   dash chains.
 
-Done when every section of the outline is written and every sentence passes the rules.
+Then cut: delete each paragraph in turn; if the reader loses nothing, it stays deleted.
+A paragraph that restates its visual goes too.
+
+Done when every section of the outline is written, every sentence passes the rules, and
+the cut pass is done.
 
 ## 5. Build and check
 
@@ -102,7 +121,8 @@ It renders only the diagrams that changed, all in one container. To check the pa
 the `sheet.png` it writes: it reuses one local image (`sharing-preview`), built the first
 time. Never install packages in a throwaway container per check; the machine is shared.
 
-Read the PDF pages and check: every diagram legible at page size, no heading alone at
+Read the PDF pages and check: page 1 alone states the problem and what the reader must
+do, every diagram legible at page size, no heading alone at
 the bottom of a page, no table or figure cut in two, accents rendered. Fix and rebuild.
 
 Done when every page passes that check.

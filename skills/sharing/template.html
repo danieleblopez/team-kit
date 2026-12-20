@@ -5,78 +5,110 @@
 <title>Título del documento</title>
 <style>
   :root {
-    --ink: #1c2330;
+    --ink: #161b26;
     --muted: #5b6575;
-    --rule: #d9dee6;
+    --rule: #e3e7ee;
     --accent: #2f5bd3;
-    --code-bg: #f3f5f8;
+    --accent-soft: #eef2fd;
+    --warn: #b4471c;
+    --warn-soft: #fdf1ec;
+    --ok: #1f7a4d;
+    --ok-soft: #ebf6f0;
+    --panel: #f5f7fa;
   }
-  @page { size: A4; margin: 20mm 18mm 20mm 18mm; }
+  @page { size: A4; margin: 16mm 17mm 18mm 17mm; }
   * { box-sizing: border-box; }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body {
     margin: 0; color: var(--ink); background: #fff;
-    font: 10.5pt/1.55 "Noto Sans", "DejaVu Sans", "Segoe UI", sans-serif;
+    font: 10.5pt/1.5 "Noto Sans", "DejaVu Sans", "Segoe UI", sans-serif;
   }
 
-  /* Cover: minimal, centred */
-  .cover { height: 245mm; display: flex; flex-direction: column; justify-content: center;
-           align-items: center; text-align: center; break-after: page; }
-  .cover .kicker { font-size: 9pt; letter-spacing: 0.22em; text-transform: uppercase;
-                   color: var(--muted); margin: 0 0 12mm; }
-  .cover h1 { font-size: 30pt; line-height: 1.15; font-weight: 700; margin: 0;
-              max-width: 150mm; }
-  .cover .rule { width: 36mm; height: 2px; background: var(--accent); margin: 8mm auto; }
-  .cover .subtitle { font-size: 13pt; color: var(--muted); max-width: 130mm; margin: 0 0 16mm; }
-  .cover .meta { font-size: 9.5pt; color: var(--muted); margin: 0; }
+  /* Masthead: no cover page. Title, reader and date on one strip; the content starts below. */
+  .masthead { display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm;
+              padding-bottom: 3mm; border-bottom: 2px solid var(--ink); margin-bottom: 5mm; }
+  .masthead h1 { font-size: 20pt; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+  .masthead .meta { font-size: 8.5pt; color: var(--muted); text-align: right; white-space: nowrap; }
+
+  /* Brief: the whole document in three lines. Page 1 must answer it on its own. */
+  .brief { display: grid; grid-template-columns: 28mm 1fr; gap: 2mm 5mm;
+           background: var(--panel); border-radius: 3px; padding: 4mm 5mm; margin: 0 0 6mm;
+           break-inside: avoid; }
+  .brief dt { font-size: 8.5pt; font-weight: 700; text-transform: uppercase;
+              letter-spacing: 0.06em; color: var(--muted); padding-top: 0.6mm; }
+  .brief dd { margin: 0; font-size: 11pt; }
+
+  /* Key numbers */
+  .kpis { display: flex; gap: 4mm; margin: 0 0 6mm; break-inside: avoid; }
+  .kpi { flex: 1; border-top: 3px solid var(--accent); padding-top: 2mm; }
+  .kpi b { display: block; font-size: 20pt; line-height: 1.1; }
+  .kpi span { font-size: 8.5pt; color: var(--muted); }
+  .kpi.bad { border-color: var(--warn); }
+  .kpi.good { border-color: var(--ok); }
+
+  /* Before / after, or option A / option B */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin: 0 0 6mm;
+             break-inside: avoid; }
+  .compare > div { border-radius: 3px; padding: 3mm 4mm; }
+  .compare .before { background: var(--warn-soft); }
+  .compare .after { background: var(--ok-soft); }
+  .compare h4 { margin: 0 0 1.5mm; font-size: 9pt; text-transform: uppercase;
+                letter-spacing: 0.06em; }
+
   /* Text */
-  h2 { font-size: 15pt; margin: 10mm 0 3mm; padding-bottom: 1.5mm;
-       border-bottom: 1px solid var(--rule); break-after: avoid; }
-  h3 { font-size: 12pt; margin: 6mm 0 2mm; break-after: avoid; }
+  h2 { font-size: 14pt; margin: 8mm 0 2.5mm; break-after: avoid; }
+  h2 + .lead { font-size: 11pt; }
+  h3 { font-size: 11.5pt; margin: 5mm 0 1.5mm; break-after: avoid; }
   p, ul, ol { margin: 0 0 3mm; }
   li { margin-bottom: 1mm; }
   a { color: var(--accent); text-decoration: none; }
   code { font: 9pt "Noto Sans Mono", "DejaVu Sans Mono", monospace;
-         background: var(--code-bg); padding: 0 1mm; border-radius: 2px; }
-  pre { background: var(--code-bg); padding: 3mm 4mm; border-radius: 3px;
+         background: var(--panel); padding: 0 1mm; border-radius: 2px; }
+  pre { background: var(--panel); padding: 3mm 4mm; border-radius: 3px;
         font-size: 8.5pt; line-height: 1.45; white-space: pre-wrap; break-inside: avoid; }
   pre code { background: none; padding: 0; }
 
   /* Tables */
   table { width: 100%; border-collapse: collapse; margin: 0 0 4mm; font-size: 9.5pt;
           break-inside: avoid; }
-  th, td { text-align: left; vertical-align: top; padding: 1.8mm 2.5mm;
+  th, td { text-align: left; vertical-align: top; padding: 1.6mm 2.5mm;
            border-bottom: 1px solid var(--rule); }
-  th { font-weight: 600; color: var(--muted); border-bottom-width: 2px; }
+  th { font-weight: 600; color: var(--muted); border-bottom: 1.5px solid var(--ink); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 
-  /* Diagrams */
-  figure { margin: 4mm 0 6mm; break-inside: avoid; text-align: center; }
-  figure img { max-width: 100%; max-height: 190mm; }
+  /* Figures: diagrams, inline SVG, charts, screenshots */
+  figure { margin: 3mm 0 6mm; break-inside: avoid; }
+  figure img, figure svg { display: block; max-width: 100%; max-height: 190mm; margin: 0 auto; }
+  figure img.shot { border: 1px solid var(--rule); border-radius: 3px; }
   figcaption { font-size: 9pt; color: var(--muted); margin-top: 2mm; }
+  figcaption b { color: var(--ink); }
 
   /* A decision or warning the reader must not miss */
-  .note { border-left: 3px solid var(--accent); background: var(--code-bg);
+  .note { border-left: 3px solid var(--accent); background: var(--accent-soft);
           padding: 2.5mm 4mm; margin: 0 0 4mm; break-inside: avoid; }
+  .note.warn { border-color: var(--warn); background: var(--warn-soft); }
 </style>
 </head>
 <body>
 
-<section class="cover">
-  <p class="kicker">Tipo · Empresa</p>
-  <h1>Título del documento</h1>
-  <div class="rule"></div>
-  <p class="subtitle">Qué decide o explica, en una línea</p>
-  <p class="meta">Para quién · AAAA-MM-DD · Versión 1</p>
-</section>
+<header class="masthead">
+  <h1>Título: lo que el lector va a saber o decidir</h1>
+  <p class="meta">Para quién<br>AAAA-MM-DD · v1</p>
+</header>
 
-<h2>Resumen</h2>
-<p>Lo que el lector tiene que saber aunque no lea nada más.</p>
+<dl class="brief">
+  <dt>Problema</dt><dd>Qué pasa hoy, con un número o un caso concreto.</dd>
+  <dt>Propuesta</dt><dd>Qué hacemos, en una frase.</dd>
+  <dt>Necesitamos</dt><dd>Qué decide o hace el lector, y para cuándo.</dd>
+</dl>
 
-<h2>Arquitectura</h2>
 <figure>
-  <img src="diagrams/architecture.svg" alt="Diagrama de arquitectura">
-  <figcaption>Figura 1. Qué muestra el diagrama.</figcaption>
+  <img src="diagrams/overview.svg" alt="Vista general">
+  <figcaption><b>Figura 1.</b> Qué mirar en el diagrama, en una frase.</figcaption>
 </figure>
+
+<h2>Sección con su punto en el título</h2>
+<p class="lead">La primera frase dice el punto de la sección.</p>
 
 </body>
 </html>
