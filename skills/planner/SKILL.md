@@ -74,6 +74,10 @@ Write it to the plan file that plan mode names:
 
 One block fits one implementer session. The first block tests the riskiest assumption.
 
+Before you call it done, ask of each block: could two correct builds of it behave
+differently? Would a developer need to ask a question before starting? A yes means a
+decision is missing: settle it or put it in open questions.
+
 Done when every block has acceptance criteria and a model, every interview decision is in the plan,
 and you have told the user the plan file's full path.
 

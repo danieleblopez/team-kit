@@ -47,6 +47,9 @@ mistake goes at the top of your report, for rotation.
 Read your own diff once as the reviewer will, in this order: a concrete input that breaks
 it, a secret or personal value that could reach a log or a response, unvalidated input on
 an endpoint anyone can call, a departure from the brief's decisions. Fix what you find.
+Then cut what the brief did not ask for: comments that narrate the code, an abstraction
+with a single implementation, checks on values that cannot be missing, fallbacks that hide
+a failure, options or cases outside the block.
 
 ## Evidence without a tester
 

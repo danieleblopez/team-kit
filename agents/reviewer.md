@@ -20,7 +20,19 @@ file it touches.
 3. **Decisions**: code that departs from the brief's decisions or the project's conventions.
 4. **Best practices**: errors swallowed or handled at the wrong layer, duplicated logic,
    code that exists for a need nobody stated, tests that would pass with the feature broken.
-5. **Style**: only what the project's linter and formatter do not own, such as naming and
+5. **Slop**: code that costs the next maintainer more than it gives (after SlopCodeBench's
+   rubric). Report it with `file:line` like any finding:
+   - *Noise*: comments that narrate the next line, docstrings that restate the name,
+     entry/exit logs.
+   - *Overengineering*: an interface, factory, registry or strategy with one
+     implementation; a class that only delegates; a wrapper around a primitive.
+   - *Defensive code*: a null check or default on a value that cannot be missing, the
+     same check twice, coercion or lenient parsing that lets bad input through.
+   - *Hidden behaviour*: silent fallbacks, truncation or auto-created resources, retries
+     that drop the error, a specific error replaced by a generic one.
+   - *Spec drift*: features, flags or cases nobody asked for; stubs and scaffolding left
+     behind.
+6. **Style**: only what the project's linter and formatter do not own, such as naming and
    file layout.
 
 ## Done means
