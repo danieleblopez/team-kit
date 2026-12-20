@@ -16,6 +16,7 @@ does not.
 | `sharing` | A document to share (architecture, proposal, report, guide) as a PDF with Mermaid diagrams, written without AI tells | automatic or `/sharing` |
 | `review-pr` | Review someone else's PR for the user's approval: task, proof, code, verdict and a draft | automatic or `/review-pr` |
 | `pull-request` | When a PR may be opened and how it is written: proof of every acceptance criterion first, then the developer's approval | automatic or `/pull-request` |
+| `run-report` | One page of everything an unattended run did: each merged PR's change outline, criteria, undo command, and what needs the user | automatic or `/run-report` |
 | `handoff` | Close a session in a file the next one starts from: state, decisions, next step, what waits on whom | automatic or `/handoff` |
 | `session-replay` | Audit Sentry Session Replays to find funnel drop-offs, silent failures, UX blockers and Replay PII/config gaps, cross-referenced with the codebase | automatic or `/session-replay` |
 | `adopt-team-kit` | Review a developer's environment and install the team-kit: what fits as is, what to adapt, what is unsafe to copy | automatic or `/adopt-team-kit` |

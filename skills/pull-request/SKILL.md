@@ -108,6 +108,19 @@ it and you do not merge it. Give the user the link and one line on what to look 
 When the developer asks for changes, push new commits, repeat step 1 on the new last
 commit, and replace the evidence that changed.
 
+### Unattended runs
+
+When the brief or the user says the run is unattended (overnight, while they are away),
+you merge your own PR instead of waiting, because the user reviews the whole run at the end
+with the `run-report` skill:
+
+- Only into the repo's integration branch, never into `main` or the deployed branch.
+- Only when every criterion has its evidence in the PR and every CI check reads `pass`
+  (wait with `gh pr checks <n> --watch`; an empty or pending list is not green).
+- Merge with a merge commit, so the report can give one revert command per PR.
+- A PR that cannot get there (a criterion not proven, CI red after one fix) stays open and
+  goes in the report as stopped, with its reason.
+
 ## Signature
 
 No tool footer and no `Co-Authored-By`.

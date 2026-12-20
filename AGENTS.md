@@ -47,8 +47,10 @@ skills, the agents and the map of repos. It holds no product code.
 - One thing at a time. When there are many items, give their titles and go one by one.
 - Bugs: go straight to logs, errors and tests, and fix the root cause.
 - Git: branch, commit, push and open PRs without asking. A PR is opened only with proof
-  that every acceptance criterion passes, and it waits for the developer's approval: load
-  the `pull-request` skill before opening one.
+  that every acceptance criterion passes, and it waits for the developer's approval, except
+  in an unattended run, where the agent merges its own PR into the integration branch with
+  green CI and the user reviews the whole run in one `run-report`: load the `pull-request`
+  skill before opening one.
   - Conventional Commits, in English unless the repo sets the language in its CLAUDE.md or in a
     playbook it points to. Briefs state it.
     PR titles and descriptions are English in every repo, Spanish commits included.
