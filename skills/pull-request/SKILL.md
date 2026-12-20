@@ -45,9 +45,12 @@ Sections, in this order:
 
 1. **Why**: what was wrong or missing, and for whom. Link the origin (Sentry issue, Asana
    task, Jira ticket). The cause in one or two sentences.
-2. **What changed**: what the code does now, as bullets. Include what stays the same that a
-   reader might assume changed (retries, other consumers), and any noise in the diff
-   (formatter, renames).
+2. **What changed**: the change outline, built as `change-outline.md` (beside this file)
+   says: the smallest set of views (data and contracts, types, behaviour, files, UI,
+   flow) that shows the change's shape, as `diff` blocks where a shape existed. Then, as
+   1–3 bullets, what a reader must not miss: what stays the same that they might assume
+   changed (retries, other consumers), migrations or compatibility constraints, deliberate
+   omissions, and noise in the diff (formatter, renames).
 3. **Acceptance criteria**: each criterion, with its evidence directly beneath it. From a
    tester's `pr-evidence.md`, paste it as is.
 4. **Not proven**: what you did not test and why. Write "Nothing" when that is true.
