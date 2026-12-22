@@ -131,3 +131,8 @@ rule exists before you relax it.
   trimmed output), since every call re-reads all of it.
 - **An agent linked a worktree's dependencies from an older checkout** and ran its checks on
   them. → A new worktree gets its own frozen install, never linked `node_modules`.
+- **Deny rules that looked complete did not hold**: `Read(**/.env)` covers only the folder the
+  session starts in, and `git push*--force` misses `git -C <repo> push --force` and
+  `git push origin +main`. → Anchor the path at the root (`Read(//**/.env)`), parse the command
+  in a hook, and try every deny rule with a fake target. A script can still read the file: only
+  a sandbox closes that.

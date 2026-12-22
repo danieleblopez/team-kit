@@ -88,6 +88,23 @@ t 0 'find /tmp/claude-1000/s -name x -delete'
 t 0 'find . -name x -delete'
 t 0 'docker ps'
 
+# rule 5: force push
+t 2 'git push --force origin main'
+t 2 'git -C /x/repo push --force origin main'
+t 2 'git -C "/x/my repo" push -f'
+t 2 'git -c a.b=c push origin feat/a --force'
+t 2 'cd x && git push -uf origin feat/a'
+t 2 'git push origin +main'
+t 2 'git push origin "+feat/a:feat/a"'
+t 2 'git push --mirror origin'
+t 0 'git push --force-with-lease origin feat/a'
+t 0 'git -C /x/repo push -u origin feat/a'
+t 0 'git push origin fix/f --follow-tags'
+t 0 'git -C /x/repo commit -m "never push --force"'
+t 0 'git log -f push'
+t 0 'git -C'
+t 0 'git -C "/x'
+
 # never blocks on its own error
 echo 'not json' | "$here/guard.sh" 2>/dev/null; got=$?
 if [ "$got" -eq 0 ]; then pass=$((pass + 1)); else fail=$((fail + 1)); echo "FAIL: invalid JSON must allow (got $got)"; fi

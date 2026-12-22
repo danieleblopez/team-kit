@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# PreToolUse hook on Bash: blocks four command shapes that caused real incidents
+# PreToolUse hook on Bash: blocks five command shapes that caused real incidents
 # (docs/learned.md). Exit 2 blocks and stderr goes to the model. A failure of the
 # hook itself (no JSON, no python3, gh down) allows the command.
 set -u
@@ -162,6 +162,37 @@ rule_shared_space() {
   esac
 }
 
+# Force push in any spelling: after git's global options (-C, -c), bundled (-uf), +refspec, --mirror.
+# --force-with-lease stays allowed: a rebased feature branch needs it.
+rule_force_push() {
+  [ "${W[0]:-}" = git ] || return 0
+  local i=1 w q
+  while [ "$i" -lt "${#W[@]}" ]; do
+    case "${W[i]}" in
+      -C|-c|--git-dir|--work-tree|--namespace)
+        i=$((i + 1)); w=${W[i]:-}; q=${w:0:1}
+        # a quoted value with spaces was split into several words
+        if [ "$q" = '"' ] || [ "$q" = "'" ]; then
+          while { [ "${#w}" -lt 2 ] || [ "${w: -1}" != "$q" ]; } && [ "$i" -lt "${#W[@]}" ]; do i=$((i + 1)); w=${W[i]:-}; done
+        fi ;;
+      -*) ;;
+      *) break ;;
+    esac
+    i=$((i + 1))
+  done
+  [ "${W[i]:-}" = push ] || return 0
+  for w in "${W[@]:i+1}"; do
+    w=${w//\"/}; w=${w//\'/}
+    case "$w" in
+      --force|--mirror|+?*) ;;
+      --*) continue ;;
+      -*f*) ;;
+      *) continue ;;
+    esac
+    block "'$w' makes this a force push, which overwrites the remote's history. Push normally; if a rebased feature branch needs it, use --force-with-lease, never on main or develop."
+  done
+}
+
 main() {
   local input cmd seg
   input=$(cat) || exit 0
@@ -176,6 +207,7 @@ if d.get("tool_name","Bash")=="Bash": print(d["tool_input"]["command"])' 2>/dev/
     words "$seg"
     [ "${#W[@]}" -eq 0 ] && continue
     rule_kill_by_name "$seg"
+    rule_force_push
     rule_merge
     rule_delete_remote_branch
     rule_shared_space

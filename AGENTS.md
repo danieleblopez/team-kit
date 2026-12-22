@@ -71,7 +71,8 @@ skills, the agents and the map of repos. It holds no product code.
 Claude runs with permission prompts bypassed. `.claude/settings.json` holds the
 `permissions.deny` rules that still block in that mode: deploys, migrations, lockfile
 rewrites, force pushes, Docker volume deletion, publishing, `DROP DATABASE`, reading `.env`
-and `~/.vault`. A command they stop is the user's to run.
+and `~/.vault`. A command they stop is the user's to run. A worktree gets its `.env` files
+from `scripts/worktree-env.sh`, which copies them without printing a value.
 
 Deleting, purging, overwriting, resetting:
 
