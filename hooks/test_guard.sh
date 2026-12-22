@@ -11,6 +11,7 @@ case "$1 $2" in
   "pr checks")
     if [ -z "${GH_CHECKS:-}" ]; then echo "no checks reported on the 'x' branch" >&2; exit 1; fi
     printf '%b' "$GH_CHECKS" ;;
+  "api repos/"*"/actions/workflows") echo "${GH_WORKFLOWS:-2}" ;;
   "pr view") echo "${GH_HEAD:-feat/a}" ;;
   "pr list")
     case " $* " in
@@ -56,6 +57,9 @@ t 0 'gh pr merge 5' GH_CHECKS="$ALL"
 t 0 'gh pr merge 5 --squash -R o/r' GH_CHECKS="$ALL"
 t 0 'gh pr merge 5 --squash --delete-branch' GH_CHECKS="$ALL" GH_BASED=
 t 2 'gh pr merge 5 --squash --delete-branch' GH_CHECKS="$ALL" GH_BASED=$'6\n'
+t 0 'gh pr merge 5' GH_CHECKS= GH_WORKFLOWS=0
+t 0 'gh pr merge 5 -R o/r' GH_CHECKS= GH_WORKFLOWS=0
+t 2 'gh pr merge 5' GH_CHECKS="$PEND" GH_WORKFLOWS=0
 t 0 'gh pr view 5'
 t 0 'gh pr checks 5'
 

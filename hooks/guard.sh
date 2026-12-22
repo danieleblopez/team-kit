@@ -59,6 +59,10 @@ rule_merge() {
       *) return 0 ;;  # gh itself failed (auth, network): not ours to block on
     esac
     [ "$rc" -eq 0 ] && [ -n "$err" ] && return 0
+    # A repo with no workflow files has no CI to wait for.
+    local slug='{owner}/{repo}'
+    [ "${#REPO_ARGS[@]}" -gt 0 ] && slug=${REPO_ARGS[1]}
+    [ "$(gh api "repos/$slug/actions/workflows" -q '[.workflows[] | select(.path | startswith(".github/workflows/"))] | length' 2>/dev/null)" = 0 ] && return 0
     block "PR ${PR_NUM:-of this branch} has no checks listed. An empty list is not green: CI may not have started yet. Wait for the runs to appear (gh pr checks), then merge when every check passes."
   fi
   while IFS= read -r line; do
