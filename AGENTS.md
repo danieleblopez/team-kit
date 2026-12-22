@@ -87,6 +87,9 @@ Deleting, purging, overwriting, resetting:
 
 Never `rm -rf ~/.claude`: both accounts live in `~/.claude/workspaces/`.
 
+A permission prompt stops an unattended run. `hooks/no-wait.sh` denies the ones agents raise; for
+the session itself, create `tmp/unattended` when an unattended run starts and remove it when it ends.
+
 ## The machine
 
 - Several Claude sessions share its CPU and RAM. Run heavy jobs (`tsc`, test suites,

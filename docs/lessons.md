@@ -136,3 +136,7 @@ rule exists before you relax it.
   `git push origin +main`. → Anchor the path at the root (`Read(//**/.env)`), parse the command
   in a hook, and try every deny rule with a fake target. A script can still read the file: only
   a sandbox closes that.
+- **An unattended agent waited on a permission prompt** that shows even with permissions bypassed
+  (an `rm` on a variable that could be empty), and looked hung. → A `PreToolUse` hook refuses the
+  command so the agent rewrites it, and a `PermissionRequest` hook denies any prompt raised by a
+  subagent, with the reason. Neither allows anything.

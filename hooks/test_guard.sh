@@ -73,6 +73,17 @@ t 0 'gh api -X DELETE repos/o/r/git/refs/heads/feat/a' GH_OPEN=
 t 0 'git push origin feat/a' GH_OPEN=$'7\n'
 t 0 'git push -u origin HEAD:main' GH_OPEN=$'7\n'
 
+# rule 6: rm on a variable that could be empty
+t 2 'E=/a/b; rm -f $E/$p-{es,en}.png'
+t 2 'for p in a b; do rm -f "$E/$p.png"; done'
+t 2 'rm "${D}/x"'
+t 2 'cd /a && rm -rf $W'
+t 0 'rm -f "${E:?}/${p:?}.png"'
+t 0 'rm -f "$HOME/projects/x/y.png"'
+t 0 'rm -f /home/u/a.png b.png'
+t 0 'echo $x; rm ./a.png; ls $E'
+t 0 $'cat > a.sh <<\'E\'\nrm -rf "$tmp"\nE\nls'
+
 # rule 4: shared space
 t 2 'rm -rf /tmp/foo'
 t 2 'rm -rf /tmp/*'

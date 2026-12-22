@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# PreToolUse hook on Bash: blocks five command shapes that caused real incidents
+# PreToolUse hook on Bash: blocks six command shapes that caused real incidents
 # (docs/learned.md). Exit 2 blocks and stderr goes to the model. A failure of the
 # hook itself (no JSON, no python3, gh down) allows the command.
 set -u
@@ -197,6 +197,25 @@ rule_force_push() {
   done
 }
 
+# Claude Code stops to ask about an rm whose path is a variable that could be empty, even with
+# permissions bypassed, and an agent then waits for a click nobody gives. Refused here instead.
+rule_rm_variable() {
+  local bad
+  bad=$(printf '%s' "$1" | python3 -I -c '
+import re, sys
+cmd = re.sub(r"<<-?\s*([\x27\"]?)(\w+)\1([^\n]*)\n.*?^\s*\2\s*$", r"\3", sys.stdin.read(), flags=re.S | re.M)
+for seg in re.split(r"&&|\|\||[;|&\n]|\$\(", cmd):
+    m = re.match(r"\s*(?:(?:do|then|else|sudo|command|nohup|time|\{|\(|\w+=\S*)\s+)*rm\s+(.*)", seg, re.S)
+    for word in (m.group(1).split() if m else []):
+        if word.startswith("-") or "\x27" in word: continue
+        left = re.sub(r"\$\{\w+:\?[^}]*\}|\$HOME\b|\$\{HOME\}", "", word)
+        if re.search(r"\$\w|\$\{", left):
+            print(word); sys.exit()
+' 2>/dev/null) || return 0
+  [ -n "$bad" ] && block "rm on '$bad': a variable that could be empty makes Claude Code stop and ask, and nobody may be there. Write the literal path, or \"\${VAR:?}\"/... for every variable in it."
+  return 0
+}
+
 main() {
   local input cmd seg
   input=$(cat) || exit 0
@@ -207,6 +226,7 @@ if d.get("tool_name","Bash")=="Bash": print(d["tool_input"]["command"])' 2>/dev/
 
   W=()
   rule_kill_by_name "$cmd"
+  rule_rm_variable "$cmd"
   while IFS= read -r seg; do
     words "$seg"
     [ "${#W[@]}" -eq 0 ] && continue
