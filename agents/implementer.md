@@ -60,6 +60,11 @@ When your brief says the block has no tester of its own, leave the evidence your
 the brief), in the tester's format: `Tested on <sha7> (<branch>)`, then each criterion
 with its verdict, the command and the lines of output that decide it.
 
+A block that crosses two services (web and API) is proven across both, from what the person
+sends to what leaves for the provider: a fake on either side hides a mismatch between them.
+Run also the suites that walk the whole app (smoke, app, landing) and the image build when
+the block adds an import between folders. Read a check's output before committing on it.
+
 ## Done means
 
 Every acceptance criterion of the block has been observed passing by you, with the command

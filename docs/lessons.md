@@ -140,3 +140,11 @@ rule exists before you relax it.
   (an `rm` on a variable that could be empty), and looked hung. → A `PreToolUse` hook refuses the
   command so the agent rewrites it, and a `PermissionRequest` hook denies any prompt raised by a
   subagent, with the reason. Neither allows anything.
+- **A check on an AI's answer stopped the whole job** over one detail out of bounds, and the bound had
+  never been told to the AI. → Repair or drop the detail and go on; stop only when going on costs
+  money or does harm; every rule that is checked is also in the instruction.
+- **A type check on the full checkout hid a broken image**: one service's test imported a file of the
+  other, which its image does not contain. → Build the images before a release, and forbid imports
+  between services with a lint rule.
+- **Several agents running suites and builds at once took the machine down.** → Two agents at most,
+  one heavy job at a time, and a memory floor checked before each one starts.
